@@ -4,3 +4,5 @@ __pycache__/
 .env
 applications.db
 .DS_Store
+.idea/
+.run/
