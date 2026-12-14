@@ -1,0 +1,50 @@
+{
+  "name": "王同学",
+  "school": "某双非本科",
+  "degree": "本科",
+  "major": "计算机科学与技术",
+  "grad_year": 2028,
+  "target_roles": ["AI Agent 开发", "LLM 应用开发"],
+  "availability": {
+    "seasons": ["寒假", "暑假"],
+    "days_per_week": 5,
+    "max_consecutive_months": 2,
+    "cities": ["郑州", "北京", "杭州", "上海", "远程", "全国"]
+  },
+  "skills": {
+    "编程语言": ["Python", "Java", "SQL", "HTML", "CSS", "Vue"],
+    "LLM 应用": ["RAG", "Prompt 工程", "HyDE", "查询改写", "子查询分解", "幻觉抑制", "RAGAS", "流式输出"],
+    "模型与向量库": ["Qwen2.5-7B", "BERT", "BERT 微调", "Embedding", "Milvus", "BM25"],
+    "后端与部署": ["FastAPI", "Spring Boot", "MySQL", "Redis", "Linux"],
+    "工具链": ["Git", "LangChain"]
+  },
+  "projects": [
+    {
+      "name": "EduRAG 教育领域 RAG 智能问答系统",
+      "role": "独立开发",
+      "period": "2026.05 - 2026.11",
+      "stack": ["Python", "FastAPI", "Milvus", "BGE-M3", "bge-reranker-large", "BERT", "Qwen", "Redis", "MySQL", "RAGAS", "RapidOCR"],
+      "highlights": [
+        "多格式知识入库流水线：RapidOCR 解析 PDF/Word/PPT/图片，按图片占比阈值过滤小图",
+        "中文递归 + Markdown 结构感知切分，父子块分层索引（父 1200 / 子 300 / 重叠 50），md5 主键幂等 upsert",
+        "Milvus 混合检索：BGE-M3 稠密 1024 维 + 稀疏向量双路召回，WeightedRanker 加权融合，small-to-big 取父块上下文",
+        "bge-reranker-large 精排取 Top-2，Top-5 检索相关性较纯稠密基线提升 35%",
+        "微调 BERT 意图二分类（1830 样本，F1 0.90）分流闲聊与专业咨询",
+        "LLM 按查询复杂度在直接检索 / HyDE / 子查询分解 / 回溯简化 四种策略间路由",
+        "qwen-plus 流式生成，SSE 逐 token 推送，结构化 Prompt 抑制幻觉，MySQL 维护最近 5 轮上下文",
+        "Redis 缓存 + BM25 在 2048 条标准 QA 库毫秒级命中，自动应答率 80%+，未命中回退 RAG",
+        "基于 RAGAS + Ollama 搭建本地评测体系，忠实性 0.90 / 答案相关性 0.89，支撑检索与生成的效果回归"
+      ],
+      "metrics": {
+        "检索相关性": "较稠密基线 +35%（Top-5）",
+        "意图分类": "F1 0.90",
+        "自动应答率": "80%+",
+        "RAGAS": "忠实性 0.90 / 答案相关性 0.89"
+      }
+    }
+  ],
+  "internships": [],
+  "awards": ["ACM-ICPC 校级程序设计竞赛 三等奖（个人赛）2025"],
+  "certificates": ["CET-4"],
+  "links": {}
+}
