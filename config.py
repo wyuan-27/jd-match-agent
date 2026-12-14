@@ -18,6 +18,26 @@ OUTPUT_DIR = ROOT / "output"
 DB_PATH = ROOT / "applications.db"
 RESUME_PATH = DATA_DIR / "resume.json"
 
+
+def _load_dotenv(path: Path = ROOT / ".env") -> None:
+    """极简 .env 加载，避免为了一行配置引入 python-dotenv。
+
+    已存在的环境变量优先，不被 .env 覆盖。
+    """
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key, value = key.strip(), value.strip().strip('"').strip("'")
+        if key and key not in os.environ:
+            os.environ[key] = value
+
+
+_load_dotenv()
+
 # 决策阈值
 APPLY_THRESHOLD = 70
 REVIEW_THRESHOLD = 50
