@@ -46,5 +46,7 @@
   "internships": [],
   "awards": ["ACM-ICPC 校级程序设计竞赛 三等奖（个人赛）2025"],
   "certificates": ["CET-4"],
-  "links": {}
+  "links": {
+    "github": "https://github.com/wyuan-27/jd-match-agent"
+  }
 }
